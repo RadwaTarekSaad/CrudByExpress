@@ -1,0 +1,55 @@
+Q1. What is the Node.js Event Loop?
+-it is a mechanism that enables nonblocking I/O by processing callbacks and managing 
+the Execution of asynchronous operations It continuously processes events and callbacks from 
+different phases and executes their callbacks in queue  on the Call Stack when it is available
+and it will never end until event queue to get empty
+
+
+
+
+Q2. What is Libuv and What Role Does It Play in Node.js?
+- Libuv is a (c library) in operating system and the virtual threads exist in it to handle 
+non-blocking operations. like:(async operations,cryptography and hashing , DNS,compression)
+
+
+
+
+Q3.How Does Node.js Handle Asynchronous Operations Under the Hood?
+-the asynchronous operations the main thread delegates them into the libuv or os 
+when its callback ready for execution is placed in event queue and
+ the event loop schedules the callback for execution on the Call Stack        
+ in callstack (FIFO) 
+the microtasks execute before macrotasks 
+-microtasks(process.nextTick() , promise.then)
+-macrotasks(timers,fs,setImmediate).
+
+1.first will see if there are any log or sync operations to execute it.
+2.if there are any timers finish to execute otherwise it will be in timer list
+3.I/O callbacks phase (read file..)
+4. Idle 
+5.pollPhase: I/O new events or any timers finish
+6.checkPhase:(setImmediate) 
+7.handle close events
+
+
+
+Q4.What is the Difference Between the Call Stack, Event Queue, and Event Loop in Node.js?
+
+Call Stack === ready to execute directly
+Event queue === the callbacks ready to execute but the eventloop schedule them to get executed
+Eventloop ===  manage the execution of async callbacks by checking phases and schedule them
+ready callback on callstack if main thread is ready
+
+Q5.What is the Node.js Thread Pool and How to Set the Thread Pool Size?
+ -The thread pool is a component of libuv and libuv is c library 
+ and thread pool contain worker thread.
+ -$env:UV_THREADPOOL_SIZE= by default 4 up to 128.
+
+
+
+ Q6.How Does Node.js Handle Blocking and Non-Blocking Code Execution?
+
+ -Blocking code keeps the main thread busy 
+ -Non-blocking code allows the main thread to continue
+  while the asynchronous operation is handled in libuv or os 
+
